@@ -11,9 +11,6 @@ use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogBatchAccepted;
 use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogItemsPage;
 use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogUploadAccepted;
 
-/**
- * Benign successes for tests of consuming services.
- */
 class SuccessCatalogStubClient implements CatalogClient
 {
     public function upsertItems(CatalogAuthContext $auth, CatalogBatchParams $params): CatalogBatchAccepted

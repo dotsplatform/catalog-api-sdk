@@ -7,11 +7,6 @@ use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Exception\GuzzleException;
 use Psr\Http\Message\ResponseInterface;
 
-/**
- * Abstract Guzzle wrapper shared by the catalog SDK client (blacklist/cashback
- * convention). Forwards the caller-supplied auth headers verbatim — the SDK is
- * transport, not an auth authority.
- */
 abstract class HttpClient
 {
     protected string $serviceHost;

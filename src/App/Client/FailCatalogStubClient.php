@@ -12,9 +12,6 @@ use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogItemsPage;
 use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogUploadAccepted;
 use Dotsplatform\CatalogApiSdk\Exceptions\CatalogApiException;
 
-/**
- * Simulates catalog-api being unavailable.
- */
 class FailCatalogStubClient implements CatalogClient
 {
     public function upsertItems(CatalogAuthContext $auth, CatalogBatchParams $params): CatalogBatchAccepted

@@ -12,12 +12,6 @@ use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogItemsPage;
 use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogUploadAccepted;
 use Dotsplatform\CatalogApiSdk\Exceptions\CatalogApiException;
 
-/**
- * Typed client for catalog-api. Every call takes a CatalogAuthContext holding
- * the forwarded auth headers + companyAddressId; the SDK never verifies tokens
- * itself. Mirrors the partner contract surface (batches, single ops, uploads,
- * reads). Throws CatalogApiException on non-2xx.
- */
 interface CatalogClient
 {
     public function upsertItems(CatalogAuthContext $auth, CatalogBatchParams $params): CatalogBatchAccepted;

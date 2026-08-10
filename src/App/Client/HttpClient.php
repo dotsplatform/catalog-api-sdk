@@ -23,10 +23,6 @@ abstract class HttpClient
             $this->client = new GuzzleClient([
                 'base_uri' => $this->serviceHost,
                 'headers' => ['Accept' => 'application/json'],
-                // Let 4xx/5xx return a response so assertSuccessful()/getRaw()
-                // can surface catalog's error envelope + status. Without this,
-                // Guzzle throws on every error response and it is reported as a
-                // generic transport failure.
                 'http_errors' => false,
             ]);
         }

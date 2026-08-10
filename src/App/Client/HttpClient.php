@@ -23,6 +23,7 @@ abstract class HttpClient
             $this->client = new GuzzleClient([
                 'base_uri' => $this->serviceHost,
                 'headers' => ['Accept' => 'application/json'],
+                'http_errors' => false,
             ]);
         }
 

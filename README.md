@@ -8,10 +8,11 @@ use Dotsplatform\CatalogApiSdk\DTO\Params\CatalogAuthContext;
 use Dotsplatform\CatalogApiSdk\DTO\Params\CatalogBatchParams;
 
 $auth = CatalogAuthContext::fromArray([
+    'accountId' => $accountId,
+    'companyId' => $companyId,
     'companyAddressId' => $addressId,
     'headers' => [
         'X-Internal-Gateway-Token' => config('catalog.internal_gateway_token'),
-        'X-Account-Id' => $accountId,
         'Idempotency-Key' => $key,
     ],
 ]);
@@ -21,6 +22,10 @@ $result = app(CatalogClient::class)->upsertItems($auth, CatalogBatchParams::from
 ]));
 $result->getBatchId();
 ```
+
+The account/company/company-address context travels in the URL path
+(`accounts/{account}/companies/{company}/company-addresses/{companyAddress}`);
+headers carry only the gateway token and optional `Idempotency-Key` / `Api-Lang`.
 
 Bind in the consumer: `CatalogClient::class => CatalogHttpClient::class`, set
 `RESOURCES_CATALOG_EXTERNAL_HOST`, and (in clients-api) forward the gateway

@@ -13,7 +13,7 @@ use Dotsplatform\CatalogApiSdk\DTO\Response\CatalogUploadAccepted;
 
 class CatalogHttpClient extends HttpClient implements CatalogClient
 {
-    private const string BASE = '/api/v2/integration/company-addresses/%s/catalog';
+    private const string BASE = '/api/v2/integration/accounts/%s/companies/%s/company-addresses/%s/catalog';
 
     public function upsertItems(CatalogAuthContext $auth, CatalogBatchParams $params): CatalogBatchAccepted
     {
@@ -142,7 +142,14 @@ class CatalogHttpClient extends HttpClient implements CatalogClient
 
     private function url(CatalogAuthContext $auth, string $path): string
     {
-        return sprintf(self::BASE, $auth->getCompanyAddressId()).$path;
+        $base = sprintf(
+            self::BASE,
+            $auth->getAccountId(),
+            $auth->getCompanyId(),
+            $auth->getCompanyAddressId(),
+        );
+
+        return $base.$path;
     }
 
     /**

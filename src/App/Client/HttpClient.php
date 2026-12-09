@@ -9,6 +9,16 @@ use Psr\Http\Message\ResponseInterface;
 
 abstract class HttpClient
 {
+    /*
+     * Without a timeout Guzzle waits for the catalog service forever: a hung connection or gateway would hold the
+     * caller's request or job until its Lambda limit. Defaults are used when the consumer's config has no value
+     * (a published config/catalog-api-sdk.php from an older SDK version does not have these keys). Same values as
+     * clients-api's catalog client.
+     */
+    private const DEFAULT_CONNECT_TIMEOUT_SECONDS = 2.0;
+
+    private const DEFAULT_TIMEOUT_SECONDS = 10.0;
+
     protected string $serviceHost;
     protected ?GuzzleClient $client = null;
 
@@ -24,10 +34,28 @@ abstract class HttpClient
                 'base_uri' => $this->serviceHost,
                 'headers' => ['Accept' => 'application/json'],
                 'http_errors' => false,
+                'connect_timeout' => $this->getConnectTimeoutSeconds(),
+                'timeout' => $this->getTimeoutSeconds(),
             ]);
         }
 
         return $this->client;
+    }
+
+    protected function getConnectTimeoutSeconds(): float
+    {
+        return $this->getSecondsConfig(
+            'catalog-api-sdk.catalog-server.connect_timeout_seconds',
+            self::DEFAULT_CONNECT_TIMEOUT_SECONDS,
+        );
+    }
+
+    protected function getTimeoutSeconds(): float
+    {
+        return $this->getSecondsConfig(
+            'catalog-api-sdk.catalog-server.timeout_seconds',
+            self::DEFAULT_TIMEOUT_SECONDS,
+        );
     }
 
     protected function get(string $uri, array $options = []): array
@@ -88,6 +116,24 @@ abstract class HttpClient
         }
 
         throw new CatalogApiException($this->decode($response), 'Catalog API request failed', $response->getStatusCode());
+    }
+
+    /**
+     * Zero means "no timeout" for Guzzle, so a missing, empty or non-positive value falls back to the default.
+     */
+    private function getSecondsConfig(string $key, float $defaultSeconds): float
+    {
+        $configuredSeconds = config($key);
+        if (! is_numeric($configuredSeconds)) {
+            return $defaultSeconds;
+        }
+
+        $seconds = (float) $configuredSeconds;
+        if ($seconds <= 0) {
+            return $defaultSeconds;
+        }
+
+        return $seconds;
     }
 
     private function decode(ResponseInterface $response): array
